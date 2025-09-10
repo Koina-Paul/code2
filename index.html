@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Expense Tracker</title>
+<style>
+body{text-align:center;font-family:sans-serif;margin-top:30px}
+input{padding:10px;margin:5px}
+button{padding:10px}
+ul{list-style:none;padding:0}
+li{margin:10px;background:#eee;padding:5px}
+</style>
+</head>
+<body>
+<h1>Expense Tracker</h1>
+<input type="text" id="item" placeholder="Item">
+<input type="number" id="amount" placeholder="Amount">
+<button onclick="add()">Add</button>
+<h2>Total: ₹<span id="total">0</span></h2>
+<ul id="list"></ul>
+<script>
+let total=0;
+function add(){
+let item=document.getElementById('item').value;
+let amt=parseFloat(document.getElementById('amount').value);
+if(item===""||isNaN(amt))return;
+total+=amt;
+document.getElementById('total').innerText=total;
+let li=document.createElement('li');
+li.innerHTML=item+" - ₹"+amt+" <button onclick='remove(this,"+amt+")'>Delete</button>";
+document.getElementById('list').appendChild(li);
+document.getElementById('item').value="";
+document.getElementById('amount').value="";
+}
+function remove(btn,amt){
+total-=amt;
+document.getElementById('total').innerText=total;
+btn.parentNode.remove();
+}
+</script>
+</body>
+</html>
